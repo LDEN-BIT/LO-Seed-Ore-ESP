@@ -9,10 +9,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    defaults:
-      run:
-        working-directory: LO-Seed-Ore-ESP
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,10 +25,21 @@ jobs:
           gradle-version: '9.2.0'
 
       - name: Build mod
-        run: gradle build
+        run: |
+          if [ -f build.gradle ]; then
+            gradle build
+          elif [ -f LO-Seed-Ore-ESP/build.gradle ]; then
+            cd LO-Seed-Ore-ESP
+            gradle build
+          else
+            echo "ERROR: Could not find build.gradle"
+            find . -maxdepth 3 -name build.gradle
+            exit 1
+          fi
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: LO-Seed-Ore-ESP
-          path: LO-Seed-Ore-ESP/build/libs/*.jar
+          path: '**/build/libs/*.jar'
+          if-no-files-found: error
