@@ -9,6 +9,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    defaults:
+      run:
+        working-directory: LO-Seed-Ore-ESP
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,6 +25,8 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.0'
 
       - name: Build mod
         run: gradle build
@@ -29,4 +35,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: LO-Seed-Ore-ESP
-          path: build/libs/*.jar
+          path: LO-Seed-Ore-ESP/build/libs/*.jar
